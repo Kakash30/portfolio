@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Akash Kalaiyarasan | ServiceNow Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --card: #16161f;
+      --border: #232333;
+      --accent: #6c63ff;
+      --accent2: #00e5be;
+      --text: #f0f0f5;
+      --muted: #7a7a9a;
+      --highlight: #fffbe6;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE ─────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ── NAV ───────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 5vw;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      color: var(--accent2);
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ──────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 5vw;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(108,99,255,0.18) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      pointer-events: none;
+    }
+    .hero-glow2 {
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,229,190,0.1) 0%, transparent 70%);
+      bottom: 50px; left: 10%;
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      border: 1px solid rgba(0,229,190,0.3);
+      padding: 0.35rem 0.9rem;
+      border-radius: 2rem;
+      margin-bottom: 1.8rem;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(3rem, 7vw, 6rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+    h1 span { color: var(--accent); }
+
+    .hero-sub {
+      margin-top: 1.5rem;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--muted);
+      max-width: 560px;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+
+    .hero-actions {
+      margin-top: 2.5rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.8rem 2rem;
+      border-radius: 0.4rem;
+      text-decoration: none;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: #5a52e0; transform: translateY(-2px); }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.8rem 2rem;
+      border-radius: 0.4rem;
+      text-decoration: none;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      transition: border-color 0.2s, color 0.2s, transform 0.15s;
+    }
+    .btn-outline:hover { border-color: var(--accent2); color: var(--accent2); transform: translateY(-2px); }
+
+    .hero-stats {
+      margin-top: 4rem;
+      display: flex;
+      gap: 3rem;
+      animation: fadeUp 0.7s 0.4s ease both;
+    }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .stat-label { font-size: 0.82rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+
+    /* ── SECTIONS ──────────────────────────────────── */
+    section {
+      padding: 6rem 5vw;
+      position: relative;
+    }
+
+    .section-tag {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 0.8rem;
+    }
+
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 3rem;
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── ABOUT ─────────────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-text p { color: var(--muted); margin-bottom: 1.2rem; font-size: 1.05rem; }
+    .about-text p strong { color: var(--text); font-weight: 500; }
+
+    .about-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .highlight-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .highlight-card:hover { border-color: var(--accent); transform: translateX(4px); }
+    .highlight-icon {
+      font-size: 1.6rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    .highlight-card h4 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+    }
+    .highlight-card p { color: var(--muted); font-size: 0.88rem; margin: 0; }
+
+    /* ── EXPERIENCE ────────────────────────────────── */
+    #experience { background: var(--surface); }
+
+    .exp-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 2rem 2.4rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s;
+    }
+    .exp-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, var(--accent), var(--accent2));
+      border-radius: 2px 0 0 2px;
+    }
+    .exp-card:hover { border-color: var(--accent); }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .exp-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .exp-company { color: var(--accent2); font-size: 0.92rem; margin-top: 0.2rem; }
+    .exp-date {
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.8rem;
+      border-radius: 2rem;
+      white-space: nowrap;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+    .ptag {
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.75rem;
+      border-radius: 2rem;
+      background: rgba(108,99,255,0.12);
+      color: var(--accent);
+      border: 1px solid rgba(108,99,255,0.25);
+    }
+
+    .exp-list { list-style: none; }
+    .exp-list li {
+      color: var(--muted);
+      font-size: 0.92rem;
+      padding: 0.4rem 0;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+    .exp-list li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent2);
+      font-size: 0.85rem;
+    }
+
+    /* ── SKILLS ────────────────────────────────────── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .skill-group {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.9rem;
+      padding: 1.6rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .skill-group:hover { border-color: var(--accent2); transform: translateY(-3px); }
+    .skill-group-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .skill-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .chip {
+      font-size: 0.8rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 0.4rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .chip:hover { background: rgba(108,99,255,0.15); border-color: var(--accent); }
+
+    /* ── AWARDS ────────────────────────────────────── */
+    #awards { background: var(--surface); }
+    .awards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+    .award-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.9rem;
+      padding: 1.4rem 1.6rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .award-card:hover { border-color: #f5c518; transform: translateY(-3px); }
+    .award-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+    .award-card h4 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+    }
+    .award-card p { color: var(--muted); font-size: 0.85rem; }
+
+    /* ── EDUCATION & CERTS ─────────────────────────── */
+    .edu-certs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .edu-card, .cert-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.9rem;
+      padding: 1.6rem;
+    }
+    .edu-card h4, .cert-list-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+    .edu-card p, .cert-card p { color: var(--muted); font-size: 0.88rem; }
+    .cert-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .cert-item:last-child { border-bottom: none; }
+    .cert-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent2);
+      flex-shrink: 0;
+      margin-top: 0.5rem;
+    }
+    .cert-item p { color: var(--muted); font-size: 0.86rem; margin: 0; }
+
+    /* ── CONTACT ───────────────────────────────────── */
+    #contact {
+      text-align: center;
+      background: linear-gradient(180deg, var(--bg) 0%, #0d0d18 100%);
+    }
+    #contact h2 { margin-bottom: 1rem; }
+    #contact p { color: var(--muted); max-width: 460px; margin: 0 auto 2.5rem; }
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      border: 1px solid var(--border);
+      padding: 0.75rem 1.4rem;
+      border-radius: 0.5rem;
+      transition: color 0.2s, border-color 0.2s, transform 0.15s;
+    }
+    .contact-link:hover { color: var(--accent2); border-color: var(--accent2); transform: translateY(-2px); }
+
+    /* ── FOOTER ────────────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 2rem 5vw;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    /* ── SCROLL ANIMATIONS ─────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ────────────────────────────────── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .about-grid, .edu-certs-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 2rem; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">AK</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#awards">Awards</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-glow2"></div>
+    <div class="hero-tag">Available for Opportunities</div>
+    <h1>Akash<br><span>Kalaiyarasan</span></h1>
+    <p class="hero-sub">Package App Development Analyst at Accenture · Specialising in ServiceNow Portal Development &amp; Enterprise Solutions.</p>
+    <div class="hero-actions">
+      <a href="#experience" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">2.5+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">3</div>
+        <div class="stat-label">Major Projects</div>
+      </div>
+      <div>
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Awards Won</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-tag">Who I Am</div>
+    <h2>About Me</h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm a results-driven <strong>Application Developer</strong> with 2.5+ years of experience at Accenture, specialising in <strong>ServiceNow Portal Development</strong>.</p>
+        <p>I build and enhance service portals, develop widgets, client controllers, REST APIs, and script includes — delivering high-quality, scalable enterprise solutions.</p>
+        <p>Recognised with multiple awards including the <strong>ACE (Accenture Celebrates Excellence)</strong> award, I thrive on solving complex problems and creating exceptional user experiences.</p>
+        <p>My goal is to grow into a <strong>team leadership role</strong> in a challenging technological environment, bringing value through overseas working capability.</p>
+      </div>
+      <div class="about-highlights reveal">
+        <div class="highlight-card">
+          <div class="highlight-icon">🏢</div>
+          <div>
+            <h4>Accenture, Chennai</h4>
+            <p>Package App Development Analyst · June 2023 – Present</p>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon">🎓</div>
+          <div>
+            <h4>SRM Valliammai Engineering College</h4>
+            <p>B.E. Computer Science & Engineering · 9.1 CGPA · 2019–2023</p>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon">📍</div>
+          <div>
+            <h4>Chennai, India</h4>
+            <p>Open to relocation · Tamil & English</p>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon">🎯</div>
+          <div>
+            <h4>Future Goal</h4>
+            <p>Lead a team in a technologically challenging environment &amp; work globally</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-tag">Career</div>
+    <h2>Work Experience</h2>
+
+    <div class="exp-card reveal">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Package App Development Analyst</div>
+          <div class="exp-company">Accenture · Chennai</div>
+        </div>
+        <div class="exp-date">June 2023 – Present</div>
+      </div>
+      <div class="project-tags">
+        <span class="ptag">LOA</span>
+        <span class="ptag">SDP</span>
+        <span class="ptag">ESC</span>
+        <span class="ptag">ServiceNow</span>
+      </div>
+      <ul class="exp-list">
+        <li>Designed, developed, and maintained ServiceNow portals for ESC, SDP, and LOA projects aligned with business requirements.</li>
+        <li>Created custom widgets, client controllers, and server-side scripts to improve portal functionality and user experience.</li>
+        <li>Integrated REST APIs and implemented script includes to enable seamless system-to-system data flow.</li>
+        <li>Configured ACLs, tables, and scheduled jobs to ensure secure, automated, and scalable workflows.</li>
+        <li>Worked extensively on taxonomy, record producers, catalog items, and content publishing for the ESC portal.</li>
+        <li>Resolved CSS issues, OOB page fixes, and complex development challenges through effective collaboration.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card reveal">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">SDP Project</div>
+          <div class="exp-company">Service Delivery Portal</div>
+        </div>
+      </div>
+      <ul class="exp-list">
+        <li>Developed portal features and enhancements, resolved page-level issues.</li>
+        <li>Implemented content publishing solutions using ServiceNow Widgets and Client Controllers.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card reveal">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">ESC Portal</div>
+          <div class="exp-company">Employee Service Centre</div>
+        </div>
+      </div>
+      <ul class="exp-list">
+        <li>Built employee service center portal using taxonomy, record producers, catalog items, and content items.</li>
+        <li>Managed audience management and content publishing workflows.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card reveal">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">LOA Project</div>
+          <div class="exp-company">Leave of Absence Platform</div>
+        </div>
+      </div>
+      <ul class="exp-list">
+        <li>Contributed to major portal developments and improvements.</li>
+        <li>Resolved critical CSS issues and OOB page fixes ensuring consistent user experience.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-tag">Expertise</div>
+    <h2>Skills & Technologies</h2>
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <div class="skill-group-title">⚙️ ServiceNow Core</div>
+        <div class="skill-chips">
+          <span class="chip">Service Portal</span>
+          <span class="chip">Widgets</span>
+          <span class="chip">Client Controllers</span>
+          <span class="chip">Server Scripts</span>
+          <span class="chip">Script Includes</span>
+          <span class="chip">REST API</span>
+          <span class="chip">Portal Config</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">🗄️ Data & Access</div>
+        <div class="skill-chips">
+          <span class="chip">ACL Configuration</span>
+          <span class="chip">Tables & Data Model</span>
+          <span class="chip">Scheduled Jobs</span>
+          <span class="chip">Record Producers</span>
+          <span class="chip">Catalog Items</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">🌐 Frontend</div>
+        <div class="skill-chips">
+          <span class="chip">HTML</span>
+          <span class="chip">CSS</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">AngularJS</span>
+          <span class="chip">OOB Customization</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">📦 Content & Publishing</div>
+        <div class="skill-chips">
+          <span class="chip">Taxonomy</span>
+          <span class="chip">Content Items</span>
+          <span class="chip">Content Publishing</span>
+          <span class="chip">Audience Management</span>
+          <span class="chip">ESC Portal</span>
+          <span class="chip">SDP Portal</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- AWARDS -->
+  <section id="awards">
+    <div class="section-tag">Recognition</div>
+    <h2>Awards & Honours</h2>
+    <div class="awards-grid">
+      <div class="award-card reveal">
+        <div class="award-icon">🏆</div>
+        <h4>FY25 ACE Award</h4>
+        <p>Accenture Celebrates Excellence — Recognised for exceptional performance, impactful contributions, and consistent delivery of high-quality solutions.</p>
+      </div>
+      <div class="award-card reveal">
+        <div class="award-icon">🥇</div>
+        <h4>Monthly Award (×2)</h4>
+        <p>Outstanding contributions to SDP and LOA projects, awarded twice for going above and beyond project expectations.</p>
+      </div>
+      <div class="award-card reveal">
+        <div class="award-icon">🎨</div>
+        <h4>UI/UX Appreciation (×2)</h4>
+        <p>Reward Points awarded by the UI/UX team for significant improvements to portal user interface and experience.</p>
+      </div>
+      <div class="award-card reveal">
+        <div class="award-icon">🤝</div>
+        <h4>Teamwide Appreciation</h4>
+        <p>Recognised by Development, Testing, and Business Analyst teams for cross-functional collaboration and delivery.</p>
+      </div>
+      <div class="award-card reveal">
+        <div class="award-icon">⚡</div>
+        <h4>Special Recognition</h4>
+        <p>Acknowledged for resolving critical CSS issues, OOB page issues, and complex content publishing challenges.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- EDUCATION & CERTS -->
+  <section id="education">
+    <div class="section-tag">Background</div>
+    <h2>Education & Certifications</h2>
+    <div class="edu-certs-grid">
+      <div class="edu-card reveal">
+        <h4>🎓 Bachelor of Engineering</h4>
+        <p style="color:var(--accent2); margin: 0.4rem 0 0.3rem; font-size:0.9rem;">Computer Science & Engineering</p>
+        <p>SRM Valliammai Engineering College, Kattankulathur</p>
+        <p style="margin-top:0.5rem;">2019 – 2023 &nbsp;·&nbsp; <strong style="color:var(--text);">CGPA: 9.1</strong></p>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-list-title">📜 Certifications</div>
+        <div class="cert-item">
+          <div class="cert-dot"></div>
+          <div>
+            <p>Experiential – Project Based Learning</p>
+            <p style="color:var(--accent); font-size:0.8rem;">Govt. of Tamil Nadu (TNSDC) & SSC NASSCOM · 2023</p>
+          </div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-dot"></div>
+          <div>
+            <p>SQL for Data Science</p>
+            <p style="color:var(--accent); font-size:0.8rem;">SRM Valliammai Engineering College · 2021</p>
+          </div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-dot"></div>
+          <div>
+            <p>AI Dashboards using Microsoft Power BI</p>
+            <p style="color:var(--accent); font-size:0.8rem;">Microsoft Power BI Certification</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-tag">Let's Connect</div>
+    <h2>Get In Touch</h2>
+    <p>Whether it's a new opportunity, collaboration, or just a conversation — I'd love to hear from you.</p>
+    <div class="contact-links">
+      <a href="mailto:kalaiyarasanakash@gmail.com" class="contact-link">
+        ✉️ kalaiyarasanakash@gmail.com
+      </a>
+      <a href="tel:+916382193471" class="contact-link">
+        📞 +91 63821 93471
+      </a>
+      <a href="https://www.linkedin.com/in/akash-k-93903320b" target="_blank" class="contact-link">
+        🔗 LinkedIn
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Akash Kalaiyarasan · Built with HTML, CSS & ❤️</p>
+  </footer>
+
+  <!-- SCROLL REVEAL SCRIPT -->
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
